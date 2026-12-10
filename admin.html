@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration · Démarches Faciles Mauritanie</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <main class="container section">
+    <p><a href="/">Retour à l’accueil</a></p>
+    <h1>Administration</h1>
+    <form id="connexion" class="contact-form" method="post">
+      <label for="courriel">E-mail</label>
+      <input id="courriel" name="email" type="email" autocomplete="username" required>
+      <label for="mot-de-passe">Mot de passe</label>
+      <input id="mot-de-passe" name="password" type="password" autocomplete="current-password" required>
+      <button class="button">Se connecter</button>
+    </form>
+    <p id="admin-status" role="status"></p>
+    <section id="gestion" hidden>
+      <h2>Signalements privés</h2>
+      <div class="actions">
+        <button type="button" id="deconnexion" class="button secondary">Se déconnecter</button>
+        <button type="button" id="export" class="button secondary">Exporter les agrégats CSV</button>
+        <a href="/#priorites">Voir les tendances publiques</a>
+      </div>
+      <form id="recherche" class="contact-form">
+        <label for="domaine-admin">Domaine</label><select id="domaine-admin" name="domain"></select>
+        <label for="statut-admin">Statut</label><select id="statut-admin" name="status"></select>
+        <label for="difficulte-admin">Difficulté</label>
+        <select id="difficulte-admin" name="difficulty">
+          <option value="">Toutes les difficultés</option>
+          <option value="high">Élevée</option>
+          <option value="medium">Moyenne</option>
+          <option value="low">Faible</option>
+        </select>
+        <button class="button">Filtrer</button>
+      </form>
+      <div id="dossiers"></div>
+      <div class="actions">
+        <button type="button" id="precedent" class="button secondary">Précédent</button>
+        <button type="button" id="suivant" class="button secondary">Suivant</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

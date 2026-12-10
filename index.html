@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio de Mohameden Mohamed, consacré au développement web et à la cybersécurité.">
-  <title>Mohameden Mohamed | Portfolio</title>
+  <meta name="description" content="Signaler et suivre une difficulté dans les démarches publiques numériques en Mauritanie.">
+  <title>Démarches Faciles Mauritanie</title>
   <link rel="stylesheet" href="style.css">
-  <script src="supabase-config.js" defer></script>
+  <script src="app.js" type="module"></script>
   <script src="contact.js" defer></script>
-  <script src="hackathon.js" defer></script>
+  <script src="hackathon.js" type="module"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container toolbar">
-      <a class="brand" href="#accueil" aria-label="Mohameden Mohamed, accueil">MM<span>.</span></a>
+      <a class="brand" href="#accueil" aria-label="MM. — accueil">MM<span>.</span></a>
       <nav aria-label="Navigation principale">
-        <a href="#demarches">Projet hackathon</a>
+        <a href="#demarches">Signalement</a><a href="#priorites">Statistiques</a><a href="#suivi">Suivi</a><a href="/admin">Administration</a><button type="button" id="langue" lang="ar">العربية</button>
         <a href="#services">Services</a>
         <a href="#competences">Compétences</a>
         <a href="#contact">Contact</a>
@@ -46,32 +46,52 @@
         <p>Choisis le domaine de ta démarche et décris l’étape qui t’a empêché de continuer. Le tableau public affiche uniquement le nombre de signalements par domaine.</p>
         <p>Ce prototype sert à repérer les problèmes récurrents. Pour suivre ta démarche, utilise le service concerné.</p>
       </div>
-      <form id="signalement" class="contact-form" data-table="service_reports" method="post">
+      <form id="signalement" class="contact-form" method="post">
         <h3>Signaler un blocage</h3>
         <p id="conseil-signalement">Décris l’étape qui t’a bloqué sans renseigner de numéro d’identité, de mot de passe ou de coordonnées.</p>
         <fieldset disabled>
           <label for="domaine">Type de démarche</label>
-          <select id="domaine" name="category" required>
-            <option value="">Choisis une catégorie</option>
-            <option value="administration">Administration</option>
-            <option value="education">Éducation</option>
-            <option value="sante">Santé</option>
-            <option value="emploi">Emploi</option>
-            <option value="autre">Autre</option>
+          <select id="domaine" name="domain" required></select>
+          <label for="type-probleme">Catégorie du problème</label>
+          <select id="type-probleme" name="issue" required></select>
+          <label for="difficulte">Niveau de difficulté</label>
+          <select id="difficulte" name="difficulty" required>
+            <option value="low">Faible</option><option value="medium" selected>Moyen</option><option value="high">Élevé</option>
           </select>
           <label for="blocage">Quel blocage as-tu rencontré ?</label>
-          <textarea id="blocage" name="description" rows="4" maxlength="1200" aria-describedby="conseil-signalement" required></textarea>
+          <textarea id="blocage" name="description" rows="4" minlength="10" maxlength="1200" aria-describedby="conseil-signalement" required></textarea>
+          <button type="button" id="suggestion" class="button secondary">Proposer une classification</button>
+          <p id="avis-ia" role="status"></p>
+          <p id="anonyme">Signalement anonyme, sans compte ni coordonnées.</p>
           <button class="button" type="submit">Envoyer le signalement</button>
         </fieldset>
         <p role="status">Les signalements seront ouverts après la connexion à Supabase.</p>
       </form>
     </section>
 
+    <section id="suivi" class="section">
+      <h2>Suivre un signalement</h2>
+      <form id="suivre" class="contact-form" method="post">
+        <label for="reference">Référence privée</label>
+        <input id="reference" name="reference" autocomplete="off" spellcheck="false" maxlength="32" minlength="32" dir="ltr" required>
+        <button class="button">Consulter le statut</button>
+        <p role="status"></p>
+      </form>
+    </section>
     <section id="priorites" class="section" aria-labelledby="titre-priorites">
       <h2 id="titre-priorites">Quels domaines examiner en priorité ?</h2>
       <p id="source-priorites" role="status">Démo avec des données fictives.</p>
       <div class="priority-panel">
+        <form id="filtres" class="contact-form">
+          <label for="filtre-domaine">Domaine</label><select id="filtre-domaine"></select>
+          <label for="filtre-periode">Mois clôturé (UTC)</label><select id="filtre-periode"></select>
+        </form>
+        <p id="total" role="status"></p>
+        <h3 id="titre-domaines">Domaines</h3>
         <ol id="classement" class="ranking" aria-label="Signalements par domaine"></ol>
+        <h3 id="titre-evolution">Évolution</h3><ol id="evolution" class="ranking"></ol>
+        <p id="ecart" role="status"></p>
+        <h3 id="titre-recurrences">Catégories récurrentes</h3><ol id="recurrences" class="ranking"></ol>
         <div class="actions">
           <button id="simuler" class="button" type="button" hidden>Simuler un blocage en éducation</button>
           <a class="button secondary" href="#demarches">Ouvrir le formulaire</a>
@@ -79,6 +99,11 @@
       </div>
     </section>
 
+    <section id="confidentialite" class="section">
+      <h2>Confidentialité</h2>
+      <p>La description sert à repérer et traiter les blocages. Elle est réservée aux personnes autorisées. Les statistiques publiques regroupent les signalements par mois, domaine et catégorie, avec au moins cinq signalements par groupe.</p>
+      <p>Évite les informations permettant de t’identifier. Garde ta référence privée pour le suivi. Pour demander le retrait d’un signalement, utilise le formulaire de contact et communique ta référence uniquement dans ce canal privé. Le formulaire de contact collecte un nom et une adresse e-mail pour permettre une réponse.</p>
+    </section>
     <section id="services" class="section" aria-labelledby="titre-services">
       <h2 id="titre-services">Le porteur du projet</h2>
       <p>Mohameden Mohamed · Développement web et cybersécurité</p>
@@ -107,7 +132,7 @@
 
     <section id="contact" class="section contact" aria-labelledby="titre-contact">
       <h2 id="titre-contact">Parlons de ton projet</h2>
-      <form id="contact-form" class="contact-form" data-table="contact_messages" method="post">
+      <form id="contact-form" class="contact-form" method="post">
         <fieldset disabled>
           <label for="contact-name">Nom</label>
           <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
@@ -120,8 +145,8 @@
         <p id="contact-status" role="status">Le formulaire est indisponible. Tu peux me contacter par téléphone ou WhatsApp.</p>
       </form>
       <div class="actions">
-        <a class="button" href="tel:+22230692070">Appeler le 30 69 20 70</a>
-        <a class="button secondary" href="https://wa.me/22230692070">Écrire sur WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="button" id="telephone-porteur" hidden>Appeler le 30 69 20 70</a>
+        <a class="button secondary" id="whatsapp-porteur" hidden>Écrire sur WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>

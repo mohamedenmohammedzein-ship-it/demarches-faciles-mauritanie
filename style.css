@@ -115,3 +115,16 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--
 .ranking li + li { margin-top: 1rem; }
 .ranking-label { display: flex; justify-content: space-between; gap: 1rem; }
 .ranking meter { display: block; width: 100%; height: .85rem; margin-top: .35rem; accent-color: var(--accent); }
+
+#langue, #dossiers button, #dossiers select { font: inherit; padding: .5rem; }
+#dossiers { display: grid; gap: 1rem; margin-block: 1rem; }
+#dossiers article { overflow-wrap: anywhere; }
+#dossiers label { display: block; margin-block: 1rem; }
+#signalement bdi { overflow-wrap: anywhere; font-family: monospace; user-select: all; }
+#filtres { margin-top: 1rem; }
+#suivre input { display: block; }
+[dir="rtl"] :is(h1,h2,.brand) { letter-spacing: normal; }
+[dir="rtl"] :is(#services,#competences,#contact) { text-align: start; }
+.contact-form :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.hero > *, .hackathon > * { min-width: 0; }
+h1, h2 { overflow-wrap: anywhere; }
