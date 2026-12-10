@@ -1,0 +1,4 @@
+window.portfolioSupabase = {
+  url: "",
+  publishableKey: "",
+};
